@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Guest desk · Subomi & Damilola</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#941047;--pink-d:#630b3f;--blush:#f8ebe8;--ink:#3b1428;--mut:#7a5566;--line:#e6c9c8;--ok:#2f7d0f;--warn:#e0a24a;--bad:#a8402e;--main:#3d0626;--cream:#deadad;
+  --serif:Georgia,serif;--caps:'Playfair Display',Georgia,serif;--script:'Pinyon Script',cursive;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 var(--sans);color:var(--ink);background:linear-gradient(160deg,#fbf0ee,#f1d9d6)}
+h1,h2,.big{font-family:var(--caps);font-weight:500;margin:0;letter-spacing:.06em}#nm{font:400 1.45em var(--script);color:var(--pink-d);letter-spacing:0}
+button,input,select{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{background:var(--main);padding:22px 14px}
+.logo{font:400 32px var(--script);color:#f3d6d2;padding:0 8px 22px;line-height:1.1}.logo small{display:block;font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#deadad;margin-top:4px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;color:#e8cfcc;font-weight:500;margin-bottom:4px}
+nav button.on{background:rgba(222,173,173,.22);color:#fff}
+main{padding:26px clamp(16px,3vw,36px)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+header h1{font-size:28px}header p{margin:2px 0 0;color:var(--mut)}header b{color:var(--pink-d)}
+.btn{border:1px solid var(--pink);background:#fff;color:var(--pink-d);padding:9px 18px;border-radius:999px;font-weight:500}
+.btn.fill{background:linear-gradient(135deg,#630b3f,#941047);color:#fff;border-color:var(--pink);font-weight:600}.btn.sm{padding:5px 12px;font-size:13px}.btn:disabled{opacity:.5}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 22px rgba(61,6,38,.12)}
+.stat span{color:var(--mut);font-size:13px}.stat .big{font-size:34px;display:block;margin-top:2px}.stat i{font-style:normal;font-size:12px;color:var(--mut)}
+.two{display:grid;gap:16px;grid-template-columns:1.1fr 1fr;margin-bottom:16px}
+.cd{display:flex;gap:10px;margin-top:12px}.cd div{flex:1;background:var(--blush);border-radius:12px;padding:12px 4px;text-align:center}
+.cd b{display:block;font:600 30px var(--caps)}.cd span{font-size:12px;color:var(--mut)}
+.bar{height:10px;background:var(--blush);border-radius:9px;overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}.tools input{flex:1;min-width:160px}
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.mi{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.mi img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--blush)}.mi div{padding:8px;font-size:12px}.mi .btn{margin:4px 4px 0 0}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}th{text-align:left;font-size:12px;color:var(--mut);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}td small{color:var(--mut);display:block}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--blush);color:var(--pink-d);white-space:nowrap}.tag.ok{background:#e9f5df;color:var(--ok)}.tag.no{background:#f1e4e2;color:var(--mut)}.tag.wait{background:#fff3df;color:#8a5a14}
+td .btn{margin-right:6px}.seat{width:112px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;background:#fff;color:var(--ink)}
+.scan{max-width:520px;margin:auto;text-align:center}video{width:100%;border-radius:14px;background:var(--main);aspect-ratio:1;object-fit:cover}
+.res{margin-top:14px;padding:18px;border-radius:14px;font-size:18px;text-align:center}.res svg{width:76px;height:76px;display:block;margin:0 auto 10px;animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.res svg{animation:none}}.res b{display:block;font:600 24px var(--caps)}
+.res.ok{background:#e9f5df;color:#2a6a0e}.res.already{background:#fff3df;color:#8a5a14}.res.bad{background:#f8e4df;color:#8a3324}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row input{flex:1 1 140px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;text-transform:uppercase;letter-spacing:.08em}
+#login{position:fixed;inset:0;background:var(--blush);display:grid;place-items:center;z-index:9}#login form{width:min(92vw,360px);text-align:center}
+#login h1{font-size:30px;margin-bottom:6px}#login input{width:100%;margin:14px 0 10px;padding:12px;border:1px solid var(--pink);border-radius:12px}
+.err{color:var(--bad);min-height:20px;margin:6px 0}
+@media(max-width:860px){.app{display:block}nav{display:flex;gap:4px;padding:10px;overflow-x:auto}.logo{display:none}nav button{width:auto;white-space:nowrap;margin:0}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+:focus-visible{outline:2px solid var(--pink-d);outline-offset:2px}
+@media(max-width:700px){.tw table,.tw thead,.tw tbody,.tw tr,.tw td{display:block;width:100%}.tw thead{display:none}.tw tr{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;background:#fff}.tw td{border:0!important;padding:4px 0!important}.tw td:empty{display:none}}
+</style></head><body>
+<div id="login"><form id="lf"><h1>Guest desk</h1><div style="color:var(--mut)">Subomi &amp; Damilola · enter your passcode</div>
+<input id="key" type="password" autocomplete="current-password" aria-label="Passcode" required><div class="err" id="lerr" role="alert"></div><button class="btn fill" style="width:100%">Open</button></form></div>
+<div class="app" id="app" hidden>
+<nav><div class="logo">Subomi &amp; Damilola<small>Guest desk</small></div>
+<button data-v="home" class="on">Dashboard</button><button data-v="guests">Guests</button><button data-v="scan">Check-in</button><button data-v="mem">Memories</button></nav>
+<main>
+<header><div><h1>Welcome back, <span id="nm"></span></h1><p>Your big day is <b id="days">…</b> days away</p></div>
+<div><button class="btn" id="refresh">Refresh</button> <button class="btn fill" data-go="scan">Scan a pass</button></div></header>
+
+<section id="v-home">
+<div class="grid" id="stats"></div>
+<div class="two">
+<div class="card"><h2>Wedding countdown</h2><div class="cd" id="cd"></div><p style="color:var(--mut);margin:12px 0 0" id="when"></p></div>
+<div class="card"><h2>Arrivals</h2><div class="big" style="font-size:34px;margin-top:10px" id="arr"></div><div class="bar"><i id="arrbar"></i></div><span style="color:var(--mut);font-size:13px" id="arrsub"></span></div>
+</div></section>
+
+<section id="v-guests" hidden><div class="card">
+<div class="tools"><input id="q" placeholder="Search name, phone or code" aria-label="Search guests"><select id="f" aria-label="Filter"><option value="all">All responses</option><option value="yes">Attending</option><option value="no">Declined</option><option value="in">Checked in</option><option value="out">Not arrived yet</option><option value="noseat">No seat yet</option><option value="rem">Not reminded</option></select></div>
+<div class="tw"><table><thead><tr><th>Guest</th><th>Party</th><th>Status</th><th>Seat</th><th>Entry code</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<section id="v-scan" hidden><div class="card scan"><h2>Check in a guest</h2><p style="color:var(--mut)">Point the camera at the guest's QR code, or type the code.</p>
+<video id="vid" playsinline muted hidden></video>
+<p id="camst" role="status" aria-live="polite" style="color:var(--mut);margin:10px 0 0"></p>
+<div class="row"><button class="btn fill" id="cam" style="flex:none">Start camera</button><input id="code" placeholder="OO-XXXXXXXX" aria-label="Guest code"><button class="btn" id="go">Check in</button></div>
+<div id="res" role="status" aria-live="assertive"></div></div></section>
+<section id="v-mem" hidden><div class="card"><h2>Memories</h2><p style="color:var(--mut)">Pictures guests have uploaded. Only <b>Approved</b> pictures show on the invitation.</p><div class="mgrid" id="mg"></div></div></section>
+</main></div>
+<script>
+const CFG={names:'Subomi & Damilola',endpoint:'https://script.google.com/macros/s/AKfycbzVNYbqLfr2JhyDf1-QRqLQO_qcJbu-aNotens2aGOcL0x4F_ABYrFUz1Iz2TRK87gl/exec',   // PASTE the Apps Script Web app URL (ends in /exec), same as script.js
+ startISO:'2027-01-02T09:00:00+01:00',venue:'Apata Memorial High School, Isolo, Lagos',mapsUrl:'https://maps.app.goo.gl/S5Tuocte9Bg2xHcS8?g_st=ac',site:'https://gocportfolio.github.io/o-o-2027/',countryCode:'234'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let key=sessionStorage.getItem('gk')||'',role='',guests=[],mems=[],stream=null,busy=false;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(a,p={})=>{if(!CFG.endpoint)throw new Error('endpoint');const u=new URL(CFG.endpoint);u.search=new URLSearchParams({action:a,key,...p});const r=await fetch(u);return r.json();};
+const START=new Date(CFG.startISO);$('#nm').textContent=CFG.names;
+$('#when').textContent=START.toLocaleString('en-GB',{dateStyle:'full',timeStyle:'short',timeZone:'Africa/Lagos'})+' · '+CFG.venue;
+
+async function login(k){key=k;$('#lerr').textContent='';try{const r=await api('auth');if(!r.ok)throw 0;role=r.role;sessionStorage.setItem('gk',k);
+ $('#login').hidden=true;$('#app').hidden=false;if(role!=='admin'){$$('[data-v=home],[data-v=guests],[data-v=mem],#refresh').forEach(e=>e.hidden=true);show('scan');}else{show('home');load();loadMem();}}
+ catch(e){sessionStorage.removeItem('gk');$('#login').hidden=false;$('#lerr').textContent='That passcode did not work, or the guest list is unreachable.';}}
+$('#lf').onsubmit=e=>{e.preventDefault();login($('#key').value.trim());};
+function show(v){$$('section').forEach(s=>s.hidden=s.id!=='v-'+v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v!=='scan')stopCam();}
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+setInterval(tick,1000);function tick(){const d=Math.max(0,START-Date.now()),s=Math.floor(d/1e3);
+ $('#days').textContent=Math.ceil(d/864e5);$('#cd').innerHTML=[['Days',s/86400],['Hours',s%86400/3600],['Minutes',s%3600/60],['Seconds',s%60]].map(([l,n])=>`<div><b>${String(Math.floor(n)).padStart(2,'0')}</b><span>${l}</span></div>`).join('');}tick();
+
+async function load(){try{const r=await api('list');if(!r.ok)throw 0;guests=r.rows;render();}catch(e){$('#tb').innerHTML='<tr><td colspan=6>Could not load the guest list. Check the endpoint address, your connection, and press Refresh.</td></tr>';}}
+$('#refresh').onclick=()=>{load();loadMem();};
+function stats(){const yes=guests.filter(g=>g.attending==='Joyfully accept'),sum=a=>a.reduce((n,g)=>n+(+g.guests||0),0),inn=yes.filter(g=>g.checkedIn);
+ return{yes,exp:sum(yes),no:guests.length-yes.length,inn,arr:sum(inn),rem:yes.filter(g=>g.reminded).length,seated:yes.filter(g=>g.seat).length};}
+function head(){const s=stats();
+ $('#stats').innerHTML=[['Responses',guests.length,'RSVPs received'],['Attending',s.exp,`guests from ${s.yes.length} RSVPs`],['Declined',s.no,'RSVPs'],['Seated',s.seated,`of ${s.yes.length} attending RSVPs`],['Reminded',s.rem,`of ${s.yes.length} attending`]].map(([a,b,c])=>`<div class="card stat"><span>${a}</span><b class="big">${b}</b><i>${c}</i></div>`).join('');
+ $('#arr').textContent=`${s.arr} of ${s.exp} guests`;$('#arrbar').style.width=(s.exp?Math.min(100,s.arr/s.exp*100):0)+'%';$('#arrsub').textContent=`${s.inn.length} of ${s.yes.length} RSVPs checked in`;}
+function render(){head();rows();}
+const phone=p=>{p=String(p).replace(/\D/g,'');return p.startsWith('0')?CFG.countryCode+p.slice(1):p;};
+function rows(){const q=$('#q').value.toLowerCase(),f=$('#f').value;
+ const list=guests.filter(g=>{const y=g.attending==='Joyfully accept';
+  if(q&&!(g.name+g.phone+g.code+g.seat).toLowerCase().includes(q))return false;
+  return f==='all'||(f==='yes'&&y)||(f==='no'&&!y)||(f==='in'&&g.checkedIn)||(f==='out'&&y&&!g.checkedIn)||(f==='rem'&&y&&!g.reminded)||(f==='noseat'&&y&&!g.seat);}).reverse();
+ $('#tb').innerHTML=list.map(g=>{const y=g.attending==='Joyfully accept';
+  return `<tr><td><b>${esc(g.name)}</b><small>${esc(g.phone)}</small></td><td>${y?esc(g.guests):'–'}</td>
+  <td><span class="tag ${g.checkedIn?'ok':y?'':'no'}">${g.checkedIn?'Checked in':y?'Attending':'Declined'}</span>${g.reminded?'<small>Reminded</small>':''}</td>
+  <td>${y?`<input class="seat" data-s="${g.id}" value="${esc(g.seat)}" placeholder="e.g. Table 4" maxlength="30" aria-label="Seat for ${esc(g.name)}">`:'–'}</td><td>${esc(g.code)||'–'}</td><td>${y?`<button class="btn sm" data-r="${g.id}">${g.reminded?'Remind again':'Send reminder'}</button>${g.checkedIn?'':`<button class="btn sm" data-c="${esc(g.code)}">Check in</button>`}`:''}</td></tr>`;}).join('')||'<tr><td colspan=6>No guests match.</td></tr>';}
+$('#q').oninput=rows;$('#f').onchange=rows;
+$('#tb').onchange=async e=>{const id=e.target.dataset.s;if(!id)return;const g=guests.find(x=>x.id==id),v=e.target.value.trim();e.target.disabled=true;
+ try{const x=await api('seat',{row:id,seat:v});if(x.ok){g.seat=x.seat;e.target.value=x.seat;head();}else throw 0;}catch(err){e.target.value=g.seat||'';alert('Could not save the seat. Try again.');}e.target.disabled=false;};
+$('#tb').onclick=async e=>{const r=e.target.dataset.r,c=e.target.dataset.c;
+ if(r){const g=guests.find(x=>x.id==r),first=g.name.split(' ')[0],link=CFG.site+'?guest='+encodeURIComponent(g.name);
+  const t=`Hello ${first}! A warm reminder of the wedding of ${CFG.names} on ${START.toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Africa/Lagos'})} at ${START.toLocaleTimeString('en-GB',{timeStyle:'short',timeZone:'Africa/Lagos'})}, ${CFG.venue} (${CFG.mapsUrl}). The day begins with church service. Please bring your entry pass (QR code) from the invitation: ${link}  Your code: ${g.code}.${g.seat?` Your seat: ${g.seat}.`:''} We cannot wait to celebrate with you!`;
+  window.open(`https://wa.me/${phone(g.phone)}?text=${encodeURIComponent(t)}`,'_blank','noopener');
+  const x=await api('remind',{row:r});if(x.ok){g.reminded=x.at;render();}}
+ if(c){const x=await api('checkin',{code:c});if(x.status==='checked'||x.status==='already'){await load();}else alert('Could not check in this guest.');}};
+
+const ico=(c,d)=>`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="${c}"/><path d="${d}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON={ok:ico('#2f9a12','M14 27l8 8 16-17'),already:ico('#d58a1f','M17 17l18 18M35 17L17 35'),bad:ico('#c0392b','M17 17l18 18M35 17L17 35')};
+function result(x){const el=$('#res');const m={checked:['ok','Welcome'],already:['already','Already checked in'],notfound:['bad','Code not found']}[x.status]||['bad','Something went wrong'];
+ el.className='res '+m[0];el.innerHTML=ICON[m[0]]+`<b>${m[1]}</b>`+(x.name?`${esc(x.name)} · admits ${esc(x.guests)}`+(x.status==='already'?`<br>First scanned ${new Date(x.at).toLocaleTimeString('en-GB',{timeStyle:'short'})}`:''):'Check the code or search the guest by name.')+(x.name?`<br><strong style="font:500 26px var(--caps)">${x.seat?'Seat: '+esc(x.seat):'No seat assigned yet'}</strong>`:'');navigator.vibrate&&navigator.vibrate(x.status==='checked'?80:[60,60,60]);}
+async function submit(code){if(busy)return;busy=true;try{result(await api('checkin',{code}));if(role==='admin')load();}catch(e){result({status:'error'});}busy=false;}
+$('#go').onclick=()=>{const c=$('#code').value.trim();if(c)submit(c);$('#code').value='';};$('#code').onkeydown=e=>{if(e.key==='Enter')$('#go').click();};
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('#vid').hidden=true;$('#cam').textContent='Start camera';$('#camst').textContent='';}
+const loadJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const u=['https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js','https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'];let i=0;
+ (function next(){if(i>=u.length)return no();const s=document.createElement('script');s.src=u[i++];s.onload=()=>window.jsQR?ok():next();s.onerror=next;document.head.appendChild(s);})();});
+$('#cam').onclick=async()=>{if(stream)return stopCam();const st=$('#camst');
+ if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){st.textContent='The camera only works on the secure https address of this page, not on a file opened from your computer. You can still type the code below.';return;}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});}
+ catch(e){st.textContent=e.name==='NotAllowedError'?'The camera is blocked. Click the camera icon in the address bar, allow access, then press Start camera again.':e.name==='NotFoundError'?'No camera was found on this device. Type the code below instead.':'The camera could not start ('+e.name+'). Close any other app using the camera and try again.';return;}
+ const v=$('#vid');v.srcObject=stream;v.hidden=false;try{await v.play();}catch(e){}$('#cam').textContent='Stop camera';
+ let det=null;try{if(window.BarcodeDetector&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']});}catch(e){}
+ if(!det){st.textContent='Loading the scanner…';try{await loadJsQR();}catch(e){stopCam();st.textContent='The scanner could not load. Check the internet connection or an ad blocker, or type the code below instead.';return;}}
+ st.textContent='Looking for a QR code… hold the pass steady, 20 to 30 cm from the camera, screen brightness up.';
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let last='',lt=0;
+ (async function loop(){if(!stream)return;let t='';
+  try{if(det){const r=await det.detect(v);t=r[0]?.rawValue||'';}
+   else if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);t=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height)?.data||'';}}
+  catch(e){if(det){det=null;try{await loadJsQR();}catch(x){stopCam();st.textContent='The scanner could not load. Type the code below instead.';return;}}}
+  if(t&&(t!==last||Date.now()-lt>4000)){last=t;lt=Date.now();await submit(t);}
+  setTimeout(loop,250);})();};
+
+async function loadMem(){try{const r=await api('memlist');if(!r.ok)throw 0;mems=r.rows;renderMem();}catch(e){$('#mg').textContent='Could not load the pictures. Press Refresh.';}}
+function renderMem(){const n=mems.filter(m=>m.status==='Pending').length;$('#mg').innerHTML=mems.slice().reverse().map(m=>`<div class="mi"><img loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(m.fileId)}&sz=w400" alt="Guest picture"><div><span class="tag ${m.status==='Approved'?'ok':m.status==='Pending'?'wait':'no'}">${esc(m.status)}</span><br><small>${esc(m.name)||'A guest'}${m.caption?': '+esc(m.caption):''}</small><br>${m.status!=='Approved'?`<button class="btn sm fill" data-m="${m.id}" data-s="Approved">Approve</button>`:''}${m.status!=='Hidden'?`<button class="btn sm" data-m="${m.id}" data-s="Hidden">Hide</button>`:''}</div></div>`).join('')||'No pictures yet.';
+ const b=$('[data-v=mem]');if(b)b.textContent=n?`Memories (${n} new)`:'Memories';}
+$('#mg').onclick=async e=>{const id=e.target.dataset.m;if(!id)return;e.target.disabled=true;try{const x=await api('memstatus',{row:id,status:e.target.dataset.s});if(!x.ok)throw 0;mems.find(m=>m.id==id).status=x.status;renderMem();}catch(err){alert('Could not save. Try again.');e.target.disabled=false;}};
+if(key)login(key);
+</script></body></html>

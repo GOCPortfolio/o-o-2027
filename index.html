@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Subomi &amp; Damilola | #TheOOSTORY</title>
+<meta name="description" content="You are invited to celebrate the wedding of Subomi &amp; Damilola. Saturday, 2 January 2027, Isolo, Lagos.">
+<link rel="canonical" href="https://gocportfolio.github.io/o-o-2027/">
+<meta name="theme-color" content="#630b3f">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Subomi &amp; Damilola">
+<meta property="og:title" content="Subomi &amp; Damilola | #TheOOSTORY">
+<meta property="og:description" content="You are invited to celebrate our wedding. Saturday, 2 January 2027, Isolo, Lagos.">
+<meta property="og:url" content="https://gocportfolio.github.io/o-o-2027/">
+<meta property="og:image" content="https://gocportfolio.github.io/o-o-2027/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Subomi and Damilola in white and traditional attire, with the words You Are Invited">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subomi &amp; Damilola | #TheOOSTORY">
+<meta name="twitter:description" content="You are invited to celebrate our wedding. Saturday, 2 January 2027, Isolo, Lagos.">
+<meta name="twitter:image" content="https://gocportfolio.github.io/o-o-2027/assets/og-image.jpg">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className='js';</script>
+<script src="qr.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the invitation</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="waxG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f6d9d4"/><stop offset=".5" stop-color="#deadad"/><stop offset="1" stop-color="#a9626c"/></radialGradient>
+    <symbol id="sealArt" viewBox="0 0 100 100">
+      <path id="sealEdge" fill="url(#waxG)"/>
+      <circle cx="50" cy="50" r="37" fill="none" stroke="#630b3f" stroke-opacity=".4" stroke-width="1"/>
+      <text id="sealText" x="50" y="58" text-anchor="middle" font-family="'Pinyon Script','Playfair Display',Georgia,serif" font-size="27" fill="#630b3f">O&amp;O</text>
+    </symbol>
+    <symbol id="iTap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1.2a6 6 0 01-4.6-2.2L4 15.5a1.6 1.6 0 012.4-2L9 15.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="iMail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke-linecap="round"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ ENVELOPE INTRO ============ -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation. Tap the seal to open.">
+  <div class="intro-bg"></div>
+  <div class="env-wrap">
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-card" id="envCard">
+        <div class="env-card-in"><img src="assets/card.webp" width="900" height="1063" alt="Subomi and Damilola"></div>
+      </div>
+      <div class="env-front">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 52,40 0,100" class="pk pk-l"/>
+          <polygon points="100,0 48,40 100,100" class="pk pk-r"/>
+          <polygon points="0,100 50,38 100,100" class="pk pk-b"/>
+        </svg>
+        <p class="env-invited">YOU ARE INVITED</p>
+        <p class="env-guest" id="introGuest" hidden></p>
+      </div>
+      <div class="env-flap" id="envFlap">
+        <div class="flap-face flap-out"><svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,62"/></svg></div>
+        <div class="flap-face flap-in"></div>
+      </div>
+      <img class="roses-env" src="assets/roses.webp" width="640" height="625" alt="" aria-hidden="true">
+      <button type="button" class="seal" id="seal" aria-label="Open the invitation">
+        <span class="seal-half l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealArt"/></svg></span>
+        <span class="seal-half r"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealArt"/></svg></span>
+      </button>
+    </div>
+    <p class="tap-hint" id="tapHint">Tap the seal to open</p>
+  </div>
+  <button type="button" class="skip" id="skip">Skip</button>
+</div>
+
+<button type="button" class="sound" id="sound" aria-label="Mute music" aria-pressed="false">
+  <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8.5a5 5 0 010 7"/><path d="M18.8 6a9 9 0 010 12"/></g></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<div id="page">
+<main id="main" tabindex="-1">
+
+  <!-- 1. HERO (linen style: names, photo, two tap buttons) -->
+  <section class="hero" id="top" aria-label="Welcome">
+    <div class="hero-slides" id="heroSlides" role="img"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-top">
+      <p class="eyebrow" data-cfg="couple.hashtag"></p>
+      <h1 class="hero-names" tabindex="-1">
+        <span class="n1" data-cfg="couple.short.bride"></span>
+        <span class="amp" aria-hidden="true">&amp;</span>
+        <span class="n2" data-cfg="couple.short.groom"></span>
+      </h1>
+      <p class="hero-tag" data-cfg="couple.tagline"></p>
+    </div>
+    <div class="hero-bottom">
+      <div class="taps">
+        <a class="tap" href="#story" id="tapStory">
+          <span class="tap-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#iTap"/></svg></span>
+          <span class="tap-label">Explore our love story</span>
+        </a>
+        <a class="tap" href="#invitation" id="tapInvite">
+          <span class="tap-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#iMail"/></svg></span>
+          <span class="tap-label">View invitation</span>
+        </a>
+      </div>
+      <div class="hero-dots" id="heroDots" aria-hidden="true"></div>
+      <p class="hero-date"><span data-cfg="d.dateShort"></span> &middot; <span data-cfg="d.city"></span></p>
+    </div>
+  </section>
+
+  <!-- 2. INVITATION CARD -->
+  <section class="sec sec-blush invite" id="invitation" aria-labelledby="inviteHead">
+    <img class="flora flora-tl" src="assets/roses.webp" alt="" width="640" height="625" loading="lazy" decoding="async">
+    <img class="flora flora-br" src="assets/roses.webp" alt="" width="640" height="625" loading="lazy" decoding="async">
+    <div class="wrap">
+      <div class="card paper reveal">
+        <img class="rings" src="assets/rings.webp" alt="" width="520" height="424" loading="lazy" decoding="async">
+        <p class="eyebrow on-paper" data-cfg="couple.hashtag"></p>
+        <p class="tagline" data-cfg="couple.tagline"></p>
+        <p class="dear" id="cardGuest" hidden></p>
+        <h2 class="small-caps" id="inviteHead">With the consent and blessings of both families</h2>
+
+        <div class="person">
+          <p class="title" data-cfg="bride.title"></p>
+          <p class="given" data-cfg="bride.given"></p>
+          <p class="surname script" data-cfg="bride.surname"></p>
+        </div>
+        <div class="amp-div" aria-hidden="true"><span class="swash"></span><b class="script">&amp;</b><span class="swash"></span></div>
+        <div class="person">
+          <p class="title" data-cfg="groom.title"></p>
+          <p class="given" data-cfg="groom.given"></p>
+          <p class="surname script" data-cfg="groom.surname"></p>
+        </div>
+
+        <p class="joyful">Joyfully invite you to celebrate their union in marriage on</p>
+        <p class="when-date" data-cfg="d.dateLong"></p>
+        <p class="when-time"><span data-cfg="d.time"></span> &middot; <span data-cfg="d.tzLabel"></span></p>
+
+        <p class="small-caps colours-h">Colours of the Day</p>
+        <ul class="swatches" id="cardSwatches"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COUNTDOWN -->
+  <section class="sec sec-dark count" id="countdown" aria-labelledby="countHead">
+    <div class="wrap center">
+      <h2 class="sec-title reveal" id="countHead">Counting Down</h2>
+      <div class="swash reveal" aria-hidden="true"></div>
+      <div class="cd reveal" id="cd" role="timer" aria-live="off">
+        <div class="cd-box"><span class="cd-n" id="cdD">00</span><span class="cd-l">Days</span></div>
+        <div class="cd-box"><span class="cd-n" id="cdH">00</span><span class="cd-l">Hours</span></div>
+        <div class="cd-box"><span class="cd-n" id="cdM">00</span><span class="cd-l">Minutes</span></div>
+        <div class="cd-box"><span class="cd-n" id="cdS">00</span><span class="cd-l">Seconds</span></div>
+      </div>
+      <p class="married script" id="married" hidden>We are married!</p>
+      <div class="btn-row reveal">
+        <a class="btn btn-cream" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <button type="button" class="btn btn-ghost" id="ics">Apple / Outlook (.ics)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ORDER OF THE DAY + VENUES -->
+  <section class="sec sec-paper" id="venues" aria-labelledby="venueHead">
+    <div class="wrap">
+      <h2 class="sec-title on-paper center reveal" id="venueHead">The Day</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <ol class="order reveal" id="orderList"></ol>
+      <div class="venues" id="venueList"></div>
+    </div>
+  </section>
+
+  <!-- 5. FATHER OF THE DAY -->
+  <section class="sec sec-dark father" id="father" aria-label="Father of the Day" hidden>
+    <div class="wrap center reveal">
+      <p class="script fod-label" data-cfg="father.label"></p>
+      <p class="fod-name" id="fodName"></p>
+      <p class="fod-role" id="fodRole"></p>
+    </div>
+  </section>
+
+  <!-- 6. STORY GALLERY -->
+  <section class="sec sec-story" id="story" aria-labelledby="storyHead">
+    <div class="wrap wide">
+      <h2 class="sec-title center reveal" id="storyHead">Our Story</h2>
+      <div class="swash reveal" aria-hidden="true"></div>
+      <p class="lead center reveal">Tap a picture to walk through our story.</p>
+    </div>
+    <div class="story-strip" id="storyStrip" role="list"></div>
+    <div class="center reveal"><button type="button" class="btn btn-cream" id="storyPlay">Play our story</button></div>
+  </section>
+
+  <!-- 7. GALLERY -->
+  <section class="sec sec-paper gallery" id="gallery" aria-labelledby="galHead">
+    <div class="wrap wide">
+      <h2 class="sec-title on-paper center reveal" id="galHead">Gallery</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <div class="masonry" id="masonry"></div>
+      <p class="credit center" data-cfg="credits.photo"></p>
+    </div>
+  </section>
+
+  <!-- 8. MEMORIES: guests add pictures -->
+  <section class="sec sec-blush memories" id="memories" aria-labelledby="memHead">
+    <div class="wrap wide">
+      <h2 class="sec-title on-paper center reveal" id="memHead">Memory Wall</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <p class="center sub reveal" data-cfg="memories.intro"></p>
+      <form class="paper form reveal" id="memForm" novalidate>
+        <div class="field">
+          <label for="mFile">Choose pictures <span class="opt-txt">(up to <span id="mMax"></span>)</span></label>
+          <input id="mFile" type="file" accept="image/*" multiple>
+          <p class="err" id="eMem" role="alert"></p>
+        </div>
+        <div id="mPrev" class="m-prev" hidden></div>
+        <div class="field">
+          <label for="mName">Your name</label>
+          <input id="mName" type="text" autocomplete="name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="mCap">A few words <span class="opt-txt">(optional)</span></label>
+          <input id="mCap" type="text" maxlength="140">
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="mHp" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn btn-wine btn-block" id="mSubmit">Share my memories</button>
+        <p class="form-note" id="mNote" role="status" aria-live="polite"></p>
+      </form>
+      <div class="mem-wall" id="memWall" hidden>
+        <h3 class="center small-caps">From our guests</h3>
+        <div class="masonry" id="memGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TOAST -->
+  <section class="sec sec-toast" id="toast" aria-labelledby="toastHead">
+    <div class="wrap center">
+      <h2 class="script toast-h reveal" id="toastHead">The Wedding Toast</h2>
+      <div class="swash reveal" aria-hidden="true"></div>
+      <div class="toast-lines" id="toastLines"></div>
+    </div>
+  </section>
+
+  <!-- 10. RSVP -->
+  <section class="sec sec-blush rsvp" id="rsvp" aria-labelledby="rsvpHead">
+    <img class="flora flora-br" src="assets/roses.webp" alt="" width="640" height="625" loading="lazy" decoding="async">
+    <div class="wrap">
+      <h2 class="sec-title on-paper center reveal" id="rsvpHead">RSVP</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <p class="center sub reveal">Kindly let us know if you will be joining us.</p>
+      <form class="paper form reveal" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="rName">Full name</label>
+          <input id="rName" name="name" type="text" autocomplete="name" required aria-describedby="eName">
+          <p class="err" id="eName" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="rPhone">Phone number</label>
+          <input id="rPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="ePhone">
+          <p class="err" id="ePhone" role="alert"></p>
+        </div>
+        <fieldset class="field" aria-describedby="eAtt">
+          <legend>Will you attend?</legend>
+          <label class="opt"><input type="radio" name="attending" value="Joyfully accept"><span>Joyfully accept</span></label>
+          <label class="opt"><input type="radio" name="attending" value="Regretfully decline"><span>Regretfully decline</span></label>
+          <p class="err" id="eAtt" role="alert"></p>
+        </fieldset>
+        <div class="field" id="guestsField">
+          <label for="rGuests">Number of guests (including you)</label>
+          <select id="rGuests" name="guests"></select>
+        </div>
+        <div class="field">
+          <label for="rMsg">Message to the couple <span class="opt-txt">(optional)</span></label>
+          <textarea id="rMsg" name="message" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn btn-wine btn-block" id="rSubmit">Send my RSVP</button>
+        <p class="form-note" id="rNote" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-link" id="passAgain" hidden>I have already RSVP’d: show my entry pass</button>
+      </form>
+      <div class="rsvp-done paper" id="rsvpDone" hidden role="status" aria-live="polite" tabindex="-1">
+        <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path d="M14 27l8 8 16-17" fill="none"/></svg>
+        <p class="done-h script" id="doneH">Thank you!</p>
+        <p id="doneP"></p>
+        <div class="pass" id="pass" hidden>
+          <p class="pass-lead">Your entry pass</p>
+          <div class="pass-qr" id="passQr"></div>
+          <p class="pass-code" id="passCode"></p>
+          <p class="pass-meta" id="passMeta"></p>
+          <p class="pass-hint" id="passHint"></p>
+          <button type="button" class="btn btn-wine" id="passSave">Save pass as image</button>
+        </div>
+      </div>
+      <div class="btn-row reveal" id="rsvpContacts"></div>
+    </div>
+  </section>
+
+  <!-- 11. GIFTS -->
+  <section class="sec sec-paper" id="gifts" aria-labelledby="giftHead">
+    <div class="wrap center">
+      <h2 class="sec-title on-paper reveal" id="giftHead">Gifts</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <p class="lead reveal" data-cfg="gifts.message"></p>
+      <div class="bank reveal">
+        <p class="bank-l">Bank</p><p class="bank-v" data-cfg="gifts.bank"></p>
+        <p class="bank-l">Account number</p><p class="bank-acc" id="acct" data-cfg="gifts.account"></p>
+        <p class="bank-l">Account name</p><p class="bank-v" data-cfg="gifts.name"></p>
+        <button type="button" class="btn btn-cream btn-block" id="copyAcct">Copy account number</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. FAQ -->
+  <section class="sec sec-blush faq" id="faq" aria-labelledby="faqHead">
+    <div class="wrap">
+      <h2 class="sec-title on-paper center reveal" id="faqHead">Good to Know</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <div class="acc reveal" id="acc"></div>
+    </div>
+  </section>
+
+  <!-- 13. VENDORS (hidden until CONFIG.vendors has entries) -->
+  <section class="sec sec-dark vendors" id="vendors" aria-labelledby="vendHead" hidden>
+    <div class="wrap">
+      <h2 class="sec-title center reveal" id="vendHead">Our Wonderful Vendors</h2>
+      <div class="swash reveal" aria-hidden="true"></div>
+      <ul class="vlist reveal" id="vlist"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footer">
+  <div class="wrap center">
+    <p class="eyebrow" data-cfg="couple.hashtag"></p>
+    <p class="foot-tag" data-cfg="couple.tagline"></p>
+    <div class="arch"><img id="footImg" alt="" width="560" height="662" loading="lazy" decoding="async"></div>
+    <p class="thanks" data-cfg="footer.thanks"></p>
+    <button type="button" class="btn btn-wa" id="shareWa">Share on WhatsApp</button>
+    <p class="foot-names script"><span data-cfg="couple.short.bride"></span> &amp; <span data-cfg="couple.short.groom"></span></p>
+    <p class="credit" data-cfg="credits.photo"></p>
+  </div>
+</footer>
+</div>
+
+<!-- STORY VIEWER (full-screen, tap left/right) -->
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Our story" hidden>
+  <div class="sv-bars" id="svBars" aria-hidden="true"></div>
+  <button type="button" class="sv-x" id="svClose" aria-label="Close the story">&times;</button>
+  <img class="sv-img" id="svImg" alt="">
+  <div class="sv-shade" aria-hidden="true"></div>
+  <div class="sv-copy" id="svCopy" aria-live="polite"><p class="sv-label" id="svLabel"></p><h3 id="svTitle"></h3><p id="svText"></p></div>
+  <button type="button" class="sv-hit sv-prev" id="svPrev" aria-label="Previous"></button>
+  <button type="button" class="sv-hit sv-next" id="svNext" aria-label="Next"></button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lb-x" id="lbClose" aria-label="Close photo viewer">&times;</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  <p class="lb-count" id="lbCount" aria-live="polite"></p>
+</div>
+
+<div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">
+    <h1>Subomi &amp; Damilola</h1>
+    <p>With the consent and blessings of both families, you are invited to the wedding of Olasubomi Oladunni and Oluwadamilola Samuel on Saturday, 2nd January 2027, 9:00 AM, at Apata Memorial High School, Isolo, Lagos.</p>
+    <p>Please RSVP: <a href="tel:07012557272">0701 255 7272</a> or <a href="tel:09037567921">0903 756 7921</a></p>
+  </div>
+</noscript>
+</body>
+</html>
