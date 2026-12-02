@@ -69,7 +69,7 @@ const CONFIG = {
   // Hero slideshow: the pictures fade into each other. Add, remove or reorder freely (use 2 to 6).
   hero: {
     alt: 'Photos of Subomi and Damilola',
-    seconds: 5,
+    seconds: 6.5,
     slides: [
       { src: 'assets/hero.webp',   pos: '50% 22%' },
       { src: 'assets/p-lift.webp', pos: '50% 30%' },
@@ -94,7 +94,7 @@ const CONFIG = {
       img: 'assets/p-face.webp', sm: 'assets/p-face-sm.webp', alt: 'Subomi and Damilola laughing, face to face' },
     { label: 'Forever', title: 'One covenant',
       text: 'Two hearts, one love, one covenant — forever, by God.',
-      img: 'assets/p-dark.webp', sm: 'assets/p-dark-sm.webp', alt: 'Subomi and Damilola in black, portrait' }
+      img: 'assets/p-hug.webp', sm: 'assets/p-hug-sm.webp', alt: 'Subomi resting her head on Damilola’s shoulder' }
   ],
   storyStep: 6500,                                       // milliseconds each story picture stays
 
@@ -108,7 +108,11 @@ const CONFIG = {
     { img: 'assets/p-dark.webp',  sm: 'assets/p-dark-sm.webp',  w: 560, h: 662, alt: 'Subomi and Damilola in black, portrait' },
     { img: 'assets/p-seat.webp',  sm: 'assets/p-seat-sm.webp',  w: 560, h: 662, alt: 'Subomi leaning toward Damilola, seated on a white box' },
     { img: 'assets/p-near.webp',  sm: 'assets/p-near-sm.webp',  w: 560, h: 662, alt: 'Subomi and Damilola smiling, nose to nose' },
-    { img: 'assets/p-trad2.webp', sm: 'assets/p-trad2-sm.webp', w: 560, h: 662, alt: 'Subomi and Damilola standing side by side in traditional attire' }
+    { img: 'assets/p-trad2.webp', sm: 'assets/p-trad2-sm.webp', w: 560, h: 662, alt: 'Subomi and Damilola standing side by side in traditional attire' },
+    { img: 'assets/g-pose.webp', sm: 'assets/g-pose-sm.webp', w: 560, h: 662, alt: 'Damilola in white embracing Subomi from the side, with warm pink studio light' },
+    { img: 'assets/g-mono.webp', sm: 'assets/g-mono-sm.webp', w: 560, h: 662, alt: 'Black-and-white portrait of Subomi with Damilola standing behind her' },
+    { img: 'assets/g-split.webp', sm: 'assets/g-split-sm.webp', w: 560, h: 741, alt: 'Damilola in black and white in the foreground, Subomi in colour behind him, looking at the camera' },
+    { img: 'assets/g-dance.webp', sm: 'assets/g-dance-sm.webp', w: 560, h: 662, alt: 'Subomi and Damilola embracing and smiling against a dark studio backdrop' }
   ],
 
   // Memory wall: guests add their own pictures. They appear after the couple approves them in the Guest Desk.
@@ -128,6 +132,7 @@ const CONFIG = {
 
   rsvp: {
     endpoint: 'https://script.google.com/macros/s/AKfycbzVNYbqLfr2JhyDf1-QRqLQO_qcJbu-aNotens2aGOcL0x4F_ABYrFUz1Iz2TRK87gl/exec',                   // PASTE your Apps Script Web app URL (ends in /exec) between the quotes. See README step 4.
+    deadlineISO: '2026-12-25T23:59:59+01:00',   // RSVP closes at the end of 25 December 2026 (Lagos time). Set '' for no deadline.
     askGuests: true,                // false = invitation is for one person only; the number-of-guests box is hidden
     maxGuests: 6,                   // ASSUMED: highest party size a guest can enter (TO CONFIRM)
     passNote: 'Please save this pass and show it at the entrance on the day.'
@@ -240,9 +245,17 @@ const CONFIG = {
       im.style.objectPosition = s.pos || '50% 30%'; im.src = s.src;
       box.appendChild(im); dots.appendChild(h('i')); return im;
     });
-    const ds = $$('i', dots); let k = 0;
-    const show = n => { imgs.forEach((im, i) => im.classList.toggle('on', i === n)); ds.forEach((d, i) => d.classList.toggle('on', i === n)); k = n; };
-    show(0);
+    const ds = $$('i', dots); let k = 0, prevT;
+    const show = n => {
+      const old = imgs[k];
+      if (n !== k) {
+        imgs.forEach(im => im.classList.remove('prev'));
+        old.classList.remove('on'); old.classList.add('prev');            // keeps zooming while it fades out
+        clearTimeout(prevT); prevT = setTimeout(() => old.classList.remove('prev'), 2700);
+      }
+      imgs[n].classList.add('on'); ds.forEach((d, i) => d.classList.toggle('on', i === n)); k = n;
+    };
+    imgs.forEach(im => im.classList.remove('on')); show(0);
     if (reduce || L.length < 2) { dots.hidden = true; return; }
     setInterval(() => { if (!document.hidden) show((k + 1) % L.length); }, CONFIG.hero.seconds * 1000);
   })();
@@ -514,12 +527,35 @@ const CONFIG = {
            : `I would like to RSVP for ${names}'s wedding on ${view.d.dateShort}.`;
     waBtns.forEach(b => { b.href = `https://wa.me/${b.dataset.num}?text=${enc(t)}`; });
   }
+  /* RSVP deadline: countdown while open, polite closed message afterwards */
+  const DL = CONFIG.rsvp.deadlineISO ? new Date(CONFIG.rsvp.deadlineISO) : null;
+  let rsvpClosed = false;
+  if (DL) {
+    const dlText = new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.event.timeZone, day: 'numeric', month: 'long', year: 'numeric' }).format(DL);
+    const set = (id, v) => { $('#' + id).textContent = String(v).padStart(2, '0'); };
+    const closeRsvp = () => {
+      rsvpClosed = true; $('#rsvpTimer').hidden = true; form.hidden = true;
+      if (!$('#rsvpDone').hidden) return;                                      // a guest who just submitted keeps their pass on screen
+      $('#rsvpClosed').hidden = false; $('#rsvpSub').hidden = true;
+      $('#closedP').textContent = `The RSVP deadline of ${dlText} has passed. If you still plan to come, please contact ${people.map(p => p.name).join(' or ')} using the buttons below.`;
+    };
+    const tickD = () => {
+      const diff = DL.getTime() - now();
+      if (diff <= 0) { closeRsvp(); return false; }
+      const s = Math.floor(diff / 1000);
+      $('#rsvpTimerLabel').textContent = `RSVP closes ${dlText}`;
+      set('rtD', Math.floor(s / 86400)); set('rtH', Math.floor(s % 86400 / 3600)); set('rtM', Math.floor(s % 3600 / 60)); set('rtS', s % 60);
+      return true;
+    };
+    if (tickD()) { const iv2 = setInterval(() => { if (!tickD()) clearInterval(iv2); }, 1000); }
+  } else { $('#rsvpTimer').hidden = true; }
   const syncGuests = () => { $('#guestsField').hidden = !CONFIG.rsvp.askGuests || form.attending.value !== 'Joyfully accept'; };
   form.addEventListener('input', waLink);
   form.addEventListener('change', () => { syncGuests(); waLink(); });
   syncGuests(); waLink();
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (rsvpClosed) return;
     const btn = $('#rSubmit'); if (btn.disabled) return;                       // double-submit protection
     const name = clean(form.name.value), phone = clean(form.phone.value), att = form.attending.value;
     let first = null;
@@ -551,7 +587,7 @@ const CONFIG = {
     }
   });
   function showDone(name, att, pass, again) {
-    form.hidden = true;
+    form.hidden = true; $('#passAgain').hidden = true; $('#rsvpClosed').hidden = true; $('#rsvpTimer').hidden = true;
     const d = $('#rsvpDone'); d.hidden = false;
     const first = (name || '').split(' ')[0];
     $('#doneH').textContent = again ? 'Welcome back' : att === 'Joyfully accept' ? 'Thank you!' : 'Thank you for letting us know';

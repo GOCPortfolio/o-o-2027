@@ -259,7 +259,14 @@
     <div class="wrap">
       <h2 class="sec-title on-paper center reveal" id="rsvpHead">RSVP</h2>
       <div class="swash on-paper reveal" aria-hidden="true"></div>
-      <p class="center sub reveal">Kindly let us know if you will be joining us.</p>
+      <p class="center sub reveal" id="rsvpSub">Kindly let us know if you will be joining us.</p>
+      <div class="rsvp-timer reveal" id="rsvpTimer" role="timer" aria-live="off">
+        <p class="small-caps" id="rsvpTimerLabel"></p>
+        <div class="rt-row">
+          <div><b id="rtD">00</b><span>Days</span></div><div><b id="rtH">00</b><span>Hours</span></div>
+          <div><b id="rtM">00</b><span>Mins</span></div><div><b id="rtS">00</b><span>Secs</span></div>
+        </div>
+      </div>
       <form class="paper form reveal" id="rsvpForm" novalidate>
         <div class="field">
           <label for="rName">Full name</label>
@@ -288,8 +295,12 @@
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn btn-wine btn-block" id="rSubmit">Send my RSVP</button>
         <p class="form-note" id="rNote" role="status" aria-live="polite"></p>
-        <button type="button" class="btn-link" id="passAgain" hidden>I have already RSVP’d: show my entry pass</button>
       </form>
+      <div class="rsvp-closed paper" id="rsvpClosed" hidden role="status">
+        <p class="done-h script">RSVP is now closed</p>
+        <p id="closedP"></p>
+      </div>
+      <button type="button" class="btn-link" id="passAgain" hidden>I have already RSVP’d: show my entry pass</button>
       <div class="rsvp-done paper" id="rsvpDone" hidden role="status" aria-live="polite" tabindex="-1">
         <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path d="M14 27l8 8 16-17" fill="none"/></svg>
         <p class="done-h script" id="doneH">Thank you!</p>

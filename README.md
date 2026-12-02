@@ -49,7 +49,9 @@ Repository: `https://github.com/GOCPortfolio/o-o-2027.git`. Upload all files to 
 - For testing, add `?nointro` to skip the envelope. `?now=2027-01-02T09:00:00%2B01:00` pretends it is the wedding time.
 - The envelope opens on a tap, then music starts (phones will not play sound until the guest taps). A speaker button mutes it.
 
-## 7. RSVP and entry pass
+## 7. RSVP deadline and entry pass
+**RSVP closes at the end of 25 December 2026 (Lagos time).** A countdown shows above the form; afterwards the form is replaced by a polite "RSVP is now closed" message with the WhatsApp and Call buttons, and guests who already RSVP'd can still open their pass. Change it in `CONFIG.rsvp.deadlineISO` (set `''` for no deadline). The deadline is checked on the guest's phone, so a wrong phone clock can show the wrong state; late RSVPs that still get through will appear in the Sheet as normal.
+
 Guests who accept get a unique QR pass (`OO-` + 8 characters) on screen, with **Save pass as image**. Declines get no pass. The QR holds only the code, no personal data. Returning guests on the same phone see "I have already RSVP'd: show my entry pass".
 **Anyone who RSVPs before you add a feature, or whose phone cleared its storage, may have no pass.** Find their row in the Sheet; if the Code column is empty, type any code in the format `OO-` + 8 letters/digits (no 0, 1, O, I) and send them the code to show the usher by typing it in.
 

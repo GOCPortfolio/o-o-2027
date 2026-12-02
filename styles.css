@@ -119,9 +119,11 @@ button{font:inherit;color:inherit}
 #page{min-height:100vh}
 .hero{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:var(--burg-deep);color:#fff;isolation:isolate}
 .hero-slides{position:absolute;left:0;right:0;top:20%;width:100%;height:80%;z-index:-2;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%);overflow:hidden}
-.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transform:scale(1);transition:opacity 1.8s ease-in-out}
-.hero-slides img.on{opacity:1;animation:heroZoom 9s ease-out forwards}
-@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transform:scale(1);transition:opacity 2.4s cubic-bezier(.45,0,.25,1);will-change:opacity,transform}
+.hero-slides img.on,.hero-slides img.prev{animation:heroZoom 11s linear forwards}
+.hero-slides img.on{opacity:1;z-index:2}
+.hero-slides img.prev{opacity:0;z-index:1}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 .hero-dots{display:flex;justify-content:center;gap:8px;margin:0 0 14px}
 .hero-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .5s,transform .5s}
 .hero-dots i.on{background:var(--cream-hi);transform:scale(1.3)}
@@ -293,6 +295,16 @@ button{font:inherit;color:inherit}
 .pass-meta{margin:0 0 10px;font-size:19px;color:var(--ink)}
 .pass-hint{margin:0 0 18px;font-size:16px;font-style:italic;color:var(--muted)}
 
+/* RSVP deadline timer */
+.rsvp-timer{max-width:420px;margin:0 auto 24px;text-align:center}
+.rsvp-timer .small-caps{margin-bottom:10px}
+.rt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rt-row div{background:linear-gradient(160deg,var(--burgundy),var(--burg-deep));border-radius:12px;padding:10px 4px 8px;color:#fff;border:1px solid var(--cream)}
+.rt-row b{display:block;font:500 26px var(--display);color:var(--cream-hi);font-variant-numeric:tabular-nums;line-height:1.2}
+.rt-row span{font:500 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.rsvp-closed{padding:40px 22px;text-align:center;margin-bottom:6px}
+.rsvp-closed .done-h{margin-bottom:8px}
+
 /* ================= GIFTS ================= */
 .bank{max-width:420px;margin:0 auto;padding:30px 22px;border-radius:18px;background:linear-gradient(150deg,var(--burgundy),var(--burg-ink));color:#f6e6e3;box-shadow:0 18px 40px rgba(61,6,38,.4);border:1px solid var(--cream)}
 .bank-l{font:500 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--cream);margin:14px 0 2px}
@@ -359,7 +371,7 @@ button{font:inherit;color:inherit}
   .cd-n.flip{animation:none}
   .masonry button:hover img{transform:none}
   .sv-img{animation:none}
-  .hero-slides img.on{animation:none}
+  .hero-slides img.on,.hero-slides img.prev{animation:none}
   .s-card:hover{transform:none}
 }
 
