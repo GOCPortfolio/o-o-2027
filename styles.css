@@ -255,6 +255,18 @@ button{font:inherit;color:inherit}
 .mem-wall{margin-top:44px}
 .mem-wall h3{margin-bottom:16px}
 
+/* guest picture download + notices */
+.mem-tile{position:relative;break-inside:avoid;margin:0 0 10px}
+.mem-tile>button{display:block;width:100%;margin:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--blush);cursor:zoom-in}
+.mem-tile .dl{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(61,6,38,.82);color:var(--cream-hi);border:1px solid var(--cream);font:600 22px/1 var(--sans);text-decoration:none}
+.mem-tile .dl:hover{background:var(--mauve)}
+.lb-dl{margin-top:14px;min-height:46px}
+.aso{margin-top:34px;padding:30px 22px;text-align:center}
+.aso p{margin-bottom:.6em}
+.aso .btn-row{margin-top:14px}
+.faq-note{font:500 14px var(--sans);color:var(--muted);align-self:center}
+.v-link{text-decoration:underline;text-underline-offset:4px;color:var(--cream-hi)}
+
 /* ================= TOAST SECTION ================= */
 .sec-toast{background:radial-gradient(ellipse at 50% 30%,#7a1150,var(--burg-ink) 82%);color:#f6e6e3}
 .toast-h{font-size:56px;margin-bottom:6px;color:var(--cream-hi)}
@@ -425,3 +437,5 @@ button{font:inherit;color:inherit}
   .lb-fig img{max-height:80vh;max-width:84vw}
 }
 @media (min-width:1500px){.masonry{column-count:5}}
+.masonry .mem-tile>button{margin:0}
+.mem-tile img{min-height:150px;background:var(--blush);object-fit:cover}

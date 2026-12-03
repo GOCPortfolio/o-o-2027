@@ -1,5 +1,5 @@
 # Subomi & Damilola: wedding invitation, RSVP, entry passes and Guest Desk
-**#TheOOSTORY · For His Glory · Saturday, 2 January 2027, 9:00 AM · Apata Memorial High School, Isolo, Lagos**
+**#TheOOSTORY · For His Glory · Saturday, 2 January 2027 · Church 10:00 AM (My Father's House RCCG, Cornerstone Parish, Cele Okata Road) · Reception 12:00 noon (Apata Memorial High School, Isolo, Lagos)**
 
 This folder is a plain website. No building, no installing. Upload it to a host and it works.
 
@@ -46,7 +46,7 @@ Repository: `https://github.com/GOCPortfolio/o-o-2027.git`. Upload all files to 
 ## 6. Sending invitations
 - General link: your live address.
 - Personal link: add `?guest=Name`, e.g. `https://…/o-o-2027/?guest=Aunty%20Joy` (use `%20` for spaces). It greets the guest on the envelope and invitation and pre-fills the RSVP name.
-- For testing, add `?nointro` to skip the envelope. `?now=2027-01-02T09:00:00%2B01:00` pretends it is the wedding time.
+- For testing, add `?nointro` to skip the envelope. `?now=2027-01-02T10:00:00%2B01:00` pretends it is the wedding time.
 - The envelope opens on a tap, then music starts (phones will not play sound until the guest taps). A speaker button mutes it.
 
 ## 7. RSVP deadline and entry pass
@@ -69,11 +69,17 @@ Open `admin.html` on your site. Sign in with the **usher** passcode on the usher
 
 ## 10. Assumptions and things still to do
 - **ASSUMED** live address `https://gocportfolio.github.io/o-o-2027/` (from your repository name).
-- **ASSUMED** event length 6 hours (calendar entry only). Order of the day uses *no invented times*: Church 9:00 to 11:00, then the engagement, then the reception immediately after.
+- **ASSUMED** event length 6 hours (calendar entry only). Order of the day: Wedding Ceremony 10:00 AM to 12:00 noon at the church; **ASSUMED** the engagement and the reception are together at Apata Memorial High School from 12:00 noon.
 - **ASSUMED** hero photo = the standing full-length shot; envelope card = the close portrait; 5 story photos chosen by me. Swap files in `assets/` (same names) to change.
-- **ASSUMED** max 6 guests per RSVP (`CONFIG.rsvp.maxGuests`); set `askGuests:false` for invitation-only.
+- Max 4 guests per RSVP (`CONFIG.rsvp.maxGuests`); set `askGuests:false` for invitation-only.
 - **ASSUMED** gift message wording, and the title "Comfort and strength" for the third story beat.
 - **TO CONFIRM:** parents' names (not used: the card says "With the consent and blessings of both families"), Father of the Day (section hidden until filled), vendors (hidden until filled), parking, accommodation, website developer credit, passcodes, hosting address.
 - The top corner of each photo was trimmed slightly; photography credit to 703 Media is in the page and footer.
 - Music: Calum Scott, "Biblical" (`assets/music.mp3`). It is a commercial recording; public posting may need a licence. Delete the file and set `CONFIG.music.src` to `''` to switch it off.
 - Not tested live: the real Apps Script and a real phone camera. Test both before the day (section 9 checklist).
+
+## 11. Extras
+- **Guest list download:** Guest Desk > Guests > **Download guest list (CSV)** (admin only). Opens in Excel or Google Sheets.
+- **Memory Wall downloads:** each approved picture has a download button, and the full-size viewer has a **Download picture** button.
+- **Aso Ebi, Cap & Gele notice** appears under the RSVP (`CONFIG.asoEbi`): contact 0813 946 0144, deadline 15th of December.
+- **Credit / vendors:** the FAQ "Who created this beautiful wedding website?" and the Vendors link open WhatsApp +234 802 713 4537.

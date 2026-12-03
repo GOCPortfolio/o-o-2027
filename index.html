@@ -212,47 +212,6 @@
     </div>
   </section>
 
-  <!-- 8. MEMORIES: guests add pictures -->
-  <section class="sec sec-blush memories" id="memories" aria-labelledby="memHead">
-    <div class="wrap wide">
-      <h2 class="sec-title on-paper center reveal" id="memHead">Memory Wall</h2>
-      <div class="swash on-paper reveal" aria-hidden="true"></div>
-      <p class="center sub reveal" data-cfg="memories.intro"></p>
-      <form class="paper form reveal" id="memForm" novalidate>
-        <div class="field">
-          <label for="mFile">Choose pictures <span class="opt-txt">(up to <span id="mMax"></span>)</span></label>
-          <input id="mFile" type="file" accept="image/*" multiple>
-          <p class="err" id="eMem" role="alert"></p>
-        </div>
-        <div id="mPrev" class="m-prev" hidden></div>
-        <div class="field">
-          <label for="mName">Your name</label>
-          <input id="mName" type="text" autocomplete="name" maxlength="60">
-        </div>
-        <div class="field">
-          <label for="mCap">A few words <span class="opt-txt">(optional)</span></label>
-          <input id="mCap" type="text" maxlength="140">
-        </div>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="mHp" tabindex="-1" autocomplete="off"></label></div>
-        <button type="submit" class="btn btn-wine btn-block" id="mSubmit">Share my memories</button>
-        <p class="form-note" id="mNote" role="status" aria-live="polite"></p>
-      </form>
-      <div class="mem-wall" id="memWall" hidden>
-        <h3 class="center small-caps">From our guests</h3>
-        <div class="masonry" id="memGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. TOAST -->
-  <section class="sec sec-toast" id="toast" aria-labelledby="toastHead">
-    <div class="wrap center">
-      <h2 class="script toast-h reveal" id="toastHead">The Wedding Toast</h2>
-      <div class="swash reveal" aria-hidden="true"></div>
-      <div class="toast-lines" id="toastLines"></div>
-    </div>
-  </section>
-
   <!-- 10. RSVP -->
   <section class="sec sec-blush rsvp" id="rsvp" aria-labelledby="rsvpHead">
     <img class="flora flora-br" src="assets/roses.webp" alt="" width="640" height="625" loading="lazy" decoding="async">
@@ -315,6 +274,11 @@
         </div>
       </div>
       <div class="btn-row reveal" id="rsvpContacts"></div>
+      <div class="aso paper reveal" id="asoBox" hidden>
+        <p class="small-caps" id="asoTitle"></p>
+        <p id="asoText"></p>
+        <div class="btn-row" id="asoBtns"></div>
+      </div>
     </div>
   </section>
 
@@ -333,6 +297,47 @@
     </div>
   </section>
 
+  <!-- 8. MEMORIES: guests add pictures -->
+  <section class="sec sec-blush memories" id="memories" aria-labelledby="memHead">
+    <div class="wrap wide">
+      <h2 class="sec-title on-paper center reveal" id="memHead">Memory Wall</h2>
+      <div class="swash on-paper reveal" aria-hidden="true"></div>
+      <p class="center sub reveal" data-cfg="memories.intro"></p>
+      <form class="paper form reveal" id="memForm" novalidate>
+        <div class="field">
+          <label for="mFile">Choose pictures <span class="opt-txt">(up to <span id="mMax"></span>)</span></label>
+          <input id="mFile" type="file" accept="image/*" multiple>
+          <p class="err" id="eMem" role="alert"></p>
+        </div>
+        <div id="mPrev" class="m-prev" hidden></div>
+        <div class="field">
+          <label for="mName">Your name</label>
+          <input id="mName" type="text" autocomplete="name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="mCap">A few words <span class="opt-txt">(optional)</span></label>
+          <input id="mCap" type="text" maxlength="140">
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="mHp" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn btn-wine btn-block" id="mSubmit">Share my memories</button>
+        <p class="form-note" id="mNote" role="status" aria-live="polite"></p>
+      </form>
+      <div class="mem-wall" id="memWall" hidden>
+        <h3 class="center small-caps">From our guests</h3>
+        <div class="masonry" id="memGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TOAST -->
+  <section class="sec sec-toast" id="toast" aria-labelledby="toastHead">
+    <div class="wrap center">
+      <h2 class="script toast-h reveal" id="toastHead">The Wedding Toast</h2>
+      <div class="swash reveal" aria-hidden="true"></div>
+      <div class="toast-lines" id="toastLines"></div>
+    </div>
+  </section>
+
   <!-- 12. FAQ -->
   <section class="sec sec-blush faq" id="faq" aria-labelledby="faqHead">
     <div class="wrap">
@@ -345,7 +350,7 @@
   <!-- 13. VENDORS (hidden until CONFIG.vendors has entries) -->
   <section class="sec sec-dark vendors" id="vendors" aria-labelledby="vendHead" hidden>
     <div class="wrap">
-      <h2 class="sec-title center reveal" id="vendHead">Our Wonderful Vendors</h2>
+      <h2 class="sec-title center reveal" id="vendHead">Vendors</h2>
       <div class="swash reveal" aria-hidden="true"></div>
       <ul class="vlist reveal" id="vlist"></ul>
     </div>
@@ -380,7 +385,7 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <button type="button" class="lb-x" id="lbClose" aria-label="Close photo viewer">&times;</button>
   <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
-  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><a class="btn btn-cream lb-dl" id="lbDl" href="#" target="_blank" rel="noopener" hidden>Download picture</a></figure>
   <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
   <p class="lb-count" id="lbCount" aria-live="polite"></p>
 </div>
@@ -390,7 +395,7 @@
 <noscript>
   <div class="noscript">
     <h1>Subomi &amp; Damilola</h1>
-    <p>With the consent and blessings of both families, you are invited to the wedding of Olasubomi Oladunni and Oluwadamilola Samuel on Saturday, 2nd January 2027, 9:00 AM, at Apata Memorial High School, Isolo, Lagos.</p>
+    <p>With the consent and blessings of both families, you are invited to the wedding of Olasubomi Oladunni and Oluwadamilola Samuel on Saturday, 2nd January 2027, 10:00 AM, at My Father’s House RCCG, Cornerstone Parish, Cele Okata Road, with the reception at Apata Memorial High School, Isolo, Lagos.</p>
     <p>Please RSVP: <a href="tel:07012557272">0701 255 7272</a> or <a href="tel:09037567921">0903 756 7921</a></p>
   </div>
 </noscript>

@@ -22,7 +22,7 @@ const CONFIG = {
   groom: { title: 'Mr',   given: 'Oluwadamilola', surname: 'Samuel' },
 
   event: {
-    startISO: '2027-01-02T09:00:00+01:00',              // Saturday, 2 January 2027, 9:00 AM Lagos time
+    startISO: '2027-01-02T10:00:00+01:00',              // Saturday, 2 January 2027, 10:00 AM Lagos time (church service)
     timeZone: 'Africa/Lagos',
     tzLabel: 'WAT (UTC+1)',
     hours: 6,                                           // ASSUMED: length used for the calendar entry (TO CONFIRM)
@@ -31,21 +31,30 @@ const CONFIG = {
 
   // The day, in order. (Church 9 to 11, then the engagement, then the reception at the same venue.)
   order: [
-    { time: '9:00 AM – 11:00 AM', title: 'Church service', note: 'Thanksgiving and wedding ceremony.' },
-    { time: 'Following the service', title: 'The engagement', note: 'Traditional marriage.' },
-    { time: 'Immediately after', title: 'Reception', note: 'Same venue. Come hungry and ready to dance.' }
+    { time: '10:00 AM – 12:00 noon', title: 'Wedding Ceremony', note: '' },
+    { time: '12:00 noon', title: 'Engagement & Reception', note: 'Traditional marriage, followed by the reception.' }   // ASSUMED: engagement and reception together at Apata
   ],
+
 
   venues: [
     {
-      label: 'Ceremony, engagement & reception',
+      label: 'Wedding ceremony',
+      name: 'My Father’s House RCCG, Cornerstone Parish',
+      address: 'Cele Okata Road. Opposite Zenith Bank and beside NNPC filling station.',
+      time: 'Saturday, 10:00 AM',
+      mapQuery: 'My Father’s House RCCG Cornerstone Parish, Cele Okata Road, Lagos',
+      mapsUrl: 'https://maps.app.goo.gl/YL6aKLLQjUHnNYyV6?g_st=ac'
+    },
+    {
+      label: 'Engagement & reception',
       name: 'Apata Memorial High School',
       address: 'Ire-Akari Estate, Plot 36/42 Godwin Omonua St, Isolo, Lagos 102214, Lagos',
-      time: 'Saturday, 9:00 AM',
+      time: 'Saturday, 12:00 noon',
       mapQuery: 'Apata Memorial High School, Ire-Akari Estate, Plot 36/42 Godwin Omonua St, Isolo, Lagos 102214, Lagos',
       mapsUrl: 'https://maps.app.goo.gl/S5Tuocte9Bg2xHcS8?g_st=ac'
     }
   ],
+
 
   // Colours of the day
   colours: [
@@ -106,7 +115,6 @@ const CONFIG = {
     { img: 'assets/p-hug.webp',   sm: 'assets/p-hug-sm.webp',   w: 560, h: 662, alt: 'Subomi resting her head on Damilola’s shoulder' },
     { img: 'assets/card.webp',    sm: 'assets/card-sm.webp',    w: 560, h: 662, alt: 'Subomi in her gele, Damilola behind her, in close portrait' },
     { img: 'assets/p-dark.webp',  sm: 'assets/p-dark-sm.webp',  w: 560, h: 662, alt: 'Subomi and Damilola in black, portrait' },
-    { img: 'assets/p-seat.webp',  sm: 'assets/p-seat-sm.webp',  w: 560, h: 662, alt: 'Subomi leaning toward Damilola, seated on a white box' },
     { img: 'assets/p-near.webp',  sm: 'assets/p-near-sm.webp',  w: 560, h: 662, alt: 'Subomi and Damilola smiling, nose to nose' },
     { img: 'assets/p-trad2.webp', sm: 'assets/p-trad2-sm.webp', w: 560, h: 662, alt: 'Subomi and Damilola standing side by side in traditional attire' },
     { img: 'assets/g-pose.webp', sm: 'assets/g-pose-sm.webp', w: 560, h: 662, alt: 'Damilola in white embracing Subomi from the side, with warm pink studio light' },
@@ -134,8 +142,16 @@ const CONFIG = {
     endpoint: 'https://script.google.com/macros/s/AKfycbzVNYbqLfr2JhyDf1-QRqLQO_qcJbu-aNotens2aGOcL0x4F_ABYrFUz1Iz2TRK87gl/exec',                   // PASTE your Apps Script Web app URL (ends in /exec) between the quotes. See README step 4.
     deadlineISO: '2026-12-25T23:59:59+01:00',   // RSVP closes at the end of 25 December 2026 (Lagos time). Set '' for no deadline.
     askGuests: true,                // false = invitation is for one person only; the number-of-guests box is hidden
-    maxGuests: 6,                   // ASSUMED: highest party size a guest can enter (TO CONFIRM)
+    maxGuests: 4,                   // highest party size a guest can enter
     passNote: 'Please save this pass and show it at the entrance on the day.'
+  },
+
+  // Notice shown under the RSVP form
+  asoEbi: {
+    title: 'Aso Ebi, Cap & Gele',
+    text: 'Aso Ebi, Cap and Gele are still available upon request. Kindly contact',
+    phone: '08139460144', whatsapp: '2348139460144', display: '0813 946 0144',
+    deadline: 'The deadline is the 15th of December.'
   },
 
   gifts: {
@@ -154,13 +170,16 @@ const CONFIG = {
     { q: 'Where can I stay?',
       // TO CONFIRM: replace with real accommodation suggestions
       p: ['Accommodation suggestions will be shared soon. If you need help planning your stay, please reach out.'], contact: true },
+    { q: 'Who created this beautiful wedding website?',
+      p: ['This website was proudly designed by G.O.C | Brand Strategist, where we create beautiful, personalized digital wedding experiences.', 'Planning your wedding? Let’s create yours too!'],
+      link: { text: 'Chat with us on WhatsApp', url: 'https://wa.me/2348027134537', note: '(+234 8027134537)' } },
     { q: 'Who can I contact?',
       p: ['For any question about the day, please reach out to our contacts.'], contact: true }
   ],
 
   // Vendors: [role, name]. TO CONFIRM. Leave the list empty ([]) to hide the whole section.
   vendors: [],
-  developer: null,                  // e.g. ['Website Design', 'Your Studio Name']; TO CONFIRM
+  developer: ['Website Design', 'G.O.C | Brand Strategist', 'https://wa.me/2348027134537'],   // third item = link (opens WhatsApp)
 
   footer: {
     thanks: 'Thank you for being part of our story. Your love, prayers and presence mean the world to us.',
@@ -276,7 +295,7 @@ const CONFIG = {
   const calTitle = `${names} Wedding`;
   const v0 = CONFIG.venues[0];
   const calLoc = `${v0.name}, ${v0.address}`;
-  const calDesc = `Wedding of ${names}. ${CONFIG.couple.hashtag}. RSVP: ${main.display} (${main.name})`;
+  const calDesc = `Wedding of ${names}. ${CONFIG.couple.hashtag}. ` + (CONFIG.venues[1] ? `Reception: ${CONFIG.venues[1].name}, ${CONFIG.venues[1].address}. ` : '') + `RSVP: ${main.display} (${main.name})`;
   $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + `&text=${enc(calTitle)}&dates=${utc(START)}/${utc(END)}&details=${enc(calDesc)}&location=${enc(calLoc)}&ctz=${enc(CONFIG.event.timeZone)}`;
   function buildICS() {
@@ -349,7 +368,8 @@ const CONFIG = {
   const vend = CONFIG.vendors.concat(CONFIG.developer ? [CONFIG.developer] : []);
   if (vend.length) {
     $('#vendors').hidden = false;
-    vend.forEach(v => $('#vlist').appendChild(h('li', null, h('span', { class: 'v-role', text: v[0] }), h('span', { class: 'v-name', text: v[1] }))));
+    vend.forEach(v => $('#vlist').appendChild(h('li', null, h('span', { class: 'v-role', text: v[0] }),
+      v[2] ? h('a', { class: 'v-name v-link', href: v[2], target: '_blank', rel: 'noopener', text: v[1] }) : h('span', { class: 'v-name', text: v[1] }))));
   }
 
   /* contact buttons (FAQ + RSVP) */
@@ -363,6 +383,7 @@ const CONFIG = {
       body.appendChild(h('p', null, 'Contacts: ', h('strong', { text: people.map(p => `${p.name} (${p.display})`).join(' or ') })));
       body.appendChild(contactBtns());
     }
+    if (f.link) body.appendChild(h('div', { class: 'btn-row' }, h('a', { class: 'btn btn-wa', href: f.link.url, target: '_blank', rel: 'noopener', text: f.link.text }), f.link.note ? h('span', { class: 'faq-note', text: f.link.note }) : null));
     const btn = h('button', { type: 'button', class: 'acc-btn', id: 'q' + i, 'aria-expanded': 'false', 'aria-controls': 'a' + i },
       h('span', { text: f.q }), h('span', { class: 'acc-ico', 'aria-hidden': 'true' }));
     const panel = h('div', { class: 'acc-panel', id: 'a' + i, role: 'region', 'aria-labelledby': 'q' + i }, h('div', null, body));
@@ -395,6 +416,7 @@ const CONFIG = {
   let LIST = [], lbI = 0, lastFocus = null, introDone = false;
   function lbShow() {
     const g = LIST[lbI]; lbImg.src = g.img; lbImg.alt = g.alt;
+    const dl = $('#lbDl'); dl.hidden = !g.dl; if (g.dl) dl.href = g.dl;
     $('#lbCap').textContent = g.cap || g.alt; $('#lbCount').textContent = `${lbI + 1} / ${LIST.length}`;
     [1, -1].forEach(d => { new Image().src = LIST[(lbI + d + LIST.length) % LIST.length].img; });
   }
@@ -411,7 +433,7 @@ const CONFIG = {
     else if (e.key === 'ArrowLeft') lbGo(-1);
     else if (e.key === 'ArrowRight') lbGo(1);
     else if (e.key === 'Tab') {
-      const f = [$('#lbClose'), $('#lbPrev'), $('#lbNext')], i = f.indexOf(document.activeElement);
+      const f = [$('#lbClose'), $('#lbPrev'), $('#lbNext'), ...($('#lbDl').hidden ? [] : [$('#lbDl')])], i = f.indexOf(document.activeElement);
       e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
@@ -520,6 +542,13 @@ const CONFIG = {
   // WhatsApp / call buttons under the form (one pair per contact)
   const waBtns = people.map(p => h('a', { class: 'btn btn-wa wa-rsvp', href: '#', target: '_blank', rel: 'noopener', 'data-num': p.whatsapp, text: 'RSVP on WhatsApp: ' + p.name }));
   $('#rsvpContacts').append(...waBtns, ...people.map(p => h('a', { class: 'btn btn-ghost-dark', href: 'tel:' + p.call, text: 'Call ' + p.name })));
+  (function asoEbi() {
+    const a = CONFIG.asoEbi; if (!a) return;
+    $('#asoBox').hidden = false;
+    $('#asoTitle').textContent = a.title; $('#asoText').textContent = a.text + ' ' + a.display + '. ' + a.deadline;
+    $('#asoBtns').append(h('a', { class: 'btn btn-wine', href: 'tel:' + a.phone, text: 'Call ' + a.display }),
+      h('a', { class: 'btn btn-wa', href: 'https://wa.me/' + a.whatsapp + '?text=' + enc('Hello, I would like Aso Ebi / Cap / Gele for ' + names + '’s wedding.'), target: '_blank', rel: 'noopener', text: 'WhatsApp' }));
+  })();
   function waLink() {
     const n = clean(form.name.value), a = (form.attending.value || ''), g = form.guests.value;
     let t = `Hello! This is ${n || '[my name]'}. `;
@@ -733,6 +762,7 @@ const CONFIG = {
     } else note.textContent = 'Some pictures could not be sent. Please check your connection and try again.';
   });
   // approved pictures from other guests
+  const driveDl = id => `https://drive.google.com/uc?export=download&id=${enc(id)}`;
   const driveImg = (id, w) => `https://drive.google.com/thumbnail?id=${enc(id)}&sz=w${w}`;
   async function loadWall() {
     if (!MEM.showWall || !CONFIG.rsvp.endpoint) return;
@@ -741,10 +771,12 @@ const CONFIG = {
       const j = await r.json(); if (!j || !j.ok || !j.items || !j.items.length) return;
       const items = j.items.filter(i => /^[A-Za-z0-9_-]{10,}$/.test(i.id || '')).map(i => ({ id: i.id, alt: `Memory shared by ${clean(i.name) || 'a guest'}`, cap: [clean(i.caption), clean(i.name) ? '— ' + clean(i.name) : ''].filter(Boolean).join(' ') }));
       if (!items.length) return;
-      const list = items.map(i => ({ img: driveImg(i.id, 1600), alt: i.alt, cap: i.cap || i.alt }));
+      const list = items.map(i => ({ img: driveImg(i.id, 1600), alt: i.alt, cap: i.cap || i.alt, dl: driveDl(i.id) }));
       const grid = $('#memGrid'); grid.innerHTML = '';
-      items.forEach((i, k) => grid.appendChild(h('button', { type: 'button', 'aria-label': 'Open memory ' + (k + 1), 'data-i': k },
-        h('img', { src: driveImg(i.id, 600), alt: i.alt, loading: 'lazy', decoding: 'async' }))));
+      items.forEach((i, k) => grid.appendChild(h('div', { class: 'mem-tile' },
+        h('button', { type: 'button', 'aria-label': 'Open memory ' + (k + 1), 'data-i': k },
+          h('img', { src: driveImg(i.id, 600), alt: i.alt, loading: 'lazy', decoding: 'async' })),
+        h('a', { class: 'dl', href: driveDl(i.id), target: '_blank', rel: 'noopener', 'aria-label': 'Download this picture', title: 'Download', text: '↓' }))));
       grid.onclick = e => { const b = e.target.closest('button'); if (b) lbOpen(list, +b.dataset.i); };
       $('#memWall').hidden = false;
     } catch (e) { /* the wall simply stays hidden */ }

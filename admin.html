@@ -58,7 +58,7 @@ td .btn{margin-right:6px}.seat{width:112px;border:1px solid var(--line);border-r
 </div></section>
 
 <section id="v-guests" hidden><div class="card">
-<div class="tools"><input id="q" placeholder="Search name, phone or code" aria-label="Search guests"><select id="f" aria-label="Filter"><option value="all">All responses</option><option value="yes">Attending</option><option value="no">Declined</option><option value="in">Checked in</option><option value="out">Not arrived yet</option><option value="noseat">No seat yet</option><option value="rem">Not reminded</option></select></div>
+<div class="tools"><input id="q" placeholder="Search name, phone or code" aria-label="Search guests"><select id="f" aria-label="Filter"><option value="all">All responses</option><option value="yes">Attending</option><option value="no">Declined</option><option value="in">Checked in</option><option value="out">Not arrived yet</option><option value="noseat">No seat yet</option><option value="rem">Not reminded</option></select><button class="btn fill" id="dlcsv" type="button">Download guest list (CSV)</button></div>
 <div class="tw"><table><thead><tr><th>Guest</th><th>Party</th><th>Status</th><th>Seat</th><th>Entry code</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
 
 <section id="v-scan" hidden><div class="card scan"><h2>Check in a guest</h2><p style="color:var(--mut)">Point the camera at the guest's QR code, or type the code.</p>
@@ -70,7 +70,7 @@ td .btn{margin-right:6px}.seat{width:112px;border:1px solid var(--line);border-r
 </main></div>
 <script>
 const CFG={names:'Subomi & Damilola',endpoint:'https://script.google.com/macros/s/AKfycbzVNYbqLfr2JhyDf1-QRqLQO_qcJbu-aNotens2aGOcL0x4F_ABYrFUz1Iz2TRK87gl/exec',   // PASTE the Apps Script Web app URL (ends in /exec), same as script.js
- startISO:'2027-01-02T09:00:00+01:00',venue:'Apata Memorial High School, Isolo, Lagos',mapsUrl:'https://maps.app.goo.gl/S5Tuocte9Bg2xHcS8?g_st=ac',site:'https://gocportfolio.github.io/o-o-2027/',countryCode:'234'};
+ startISO:'2027-01-02T10:00:00+01:00',venue:'My Father\'s House RCCG, Cornerstone Parish, Cele Okata Road',mapsUrl:'https://maps.app.goo.gl/YL6aKLLQjUHnNYyV6?g_st=ac',site:'https://gocportfolio.github.io/o-o-2027/',countryCode:'234'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let key=sessionStorage.getItem('gk')||'',role='',guests=[],mems=[],stream=null,busy=false;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -110,7 +110,7 @@ $('#tb').onchange=async e=>{const id=e.target.dataset.s;if(!id)return;const g=gu
  try{const x=await api('seat',{row:id,seat:v});if(x.ok){g.seat=x.seat;e.target.value=x.seat;head();}else throw 0;}catch(err){e.target.value=g.seat||'';alert('Could not save the seat. Try again.');}e.target.disabled=false;};
 $('#tb').onclick=async e=>{const r=e.target.dataset.r,c=e.target.dataset.c;
  if(r){const g=guests.find(x=>x.id==r),first=g.name.split(' ')[0],link=CFG.site+'?guest='+encodeURIComponent(g.name);
-  const t=`Hello ${first}! A warm reminder of the wedding of ${CFG.names} on ${START.toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Africa/Lagos'})} at ${START.toLocaleTimeString('en-GB',{timeStyle:'short',timeZone:'Africa/Lagos'})}, ${CFG.venue} (${CFG.mapsUrl}). The day begins with church service. Please bring your entry pass (QR code) from the invitation: ${link}  Your code: ${g.code}.${g.seat?` Your seat: ${g.seat}.`:''} We cannot wait to celebrate with you!`;
+  const t=`Hello ${first}! A warm reminder of the wedding of ${CFG.names} on ${START.toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Africa/Lagos'})} at ${START.toLocaleTimeString('en-GB',{timeStyle:'short',timeZone:'Africa/Lagos'})}, ${CFG.venue} (${CFG.mapsUrl}). The wedding ceremony is at the church, and the reception follows at Apata Memorial High School, Isolo. Please bring your entry pass (QR code) from the invitation: ${link}  Your code: ${g.code}.${g.seat?` Your seat: ${g.seat}.`:''} We cannot wait to celebrate with you!`;
   window.open(`https://wa.me/${phone(g.phone)}?text=${encodeURIComponent(t)}`,'_blank','noopener');
   const x=await api('remind',{row:r});if(x.ok){g.reminded=x.at;render();}}
  if(c){const x=await api('checkin',{code:c});if(x.status==='checked'||x.status==='already'){await load();}else alert('Could not check in this guest.');}};
@@ -144,5 +144,16 @@ async function loadMem(){try{const r=await api('memlist');if(!r.ok)throw 0;mems=
 function renderMem(){const n=mems.filter(m=>m.status==='Pending').length;$('#mg').innerHTML=mems.slice().reverse().map(m=>`<div class="mi"><img loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(m.fileId)}&sz=w400" alt="Guest picture"><div><span class="tag ${m.status==='Approved'?'ok':m.status==='Pending'?'wait':'no'}">${esc(m.status)}</span><br><small>${esc(m.name)||'A guest'}${m.caption?': '+esc(m.caption):''}</small><br>${m.status!=='Approved'?`<button class="btn sm fill" data-m="${m.id}" data-s="Approved">Approve</button>`:''}${m.status!=='Hidden'?`<button class="btn sm" data-m="${m.id}" data-s="Hidden">Hide</button>`:''}</div></div>`).join('')||'No pictures yet.';
  const b=$('[data-v=mem]');if(b)b.textContent=n?`Memories (${n} new)`:'Memories';}
 $('#mg').onclick=async e=>{const id=e.target.dataset.m;if(!id)return;e.target.disabled=true;try{const x=await api('memstatus',{row:id,status:e.target.dataset.s});if(!x.ok)throw 0;mems.find(m=>m.id==id).status=x.status;renderMem();}catch(err){alert('Could not save. Try again.');e.target.disabled=false;}};
+
+$('#dlcsv').onclick=()=>{
+  const q=s=>{s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+  const phone=p=>{const d=String(p||'').replace(/[^0-9+]/g,'');return d?'"=""'+d+'"""':'""';};
+  const fmt=v=>v?new Date(v).toLocaleString('en-GB',{timeZone:'Africa/Lagos',dateStyle:'medium',timeStyle:'short'}):'';
+  const head=['Received','Name','Phone','Attending','Guests','Message','Entry code','Checked in','Reminded','Seat'];
+  const rows=guests.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(g=>[q(fmt(g.received)),q(g.name),phone(g.phone),q(g.attending),q(g.guests),q(g.message),q(g.code),q(fmt(g.checkedIn)),q(fmt(g.reminded)),q(g.seat)].join(','));
+  const csv='\uFEFF'+head.map(q).join(',')+'\r\n'+rows.join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='guest-list-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
 if(key)login(key);
 </script></body></html>
