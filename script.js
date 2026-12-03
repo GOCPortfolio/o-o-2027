@@ -113,9 +113,9 @@ const CONFIG = {
     { img: 'assets/p-teal.webp',  sm: 'assets/p-teal-sm.webp',  w: 560, h: 741, alt: 'A quiet teal-toned moment, foreheads almost touching' },
     { img: 'assets/p-lift.webp',  sm: 'assets/p-lift-sm.webp',  w: 560, h: 662, alt: 'Subomi laughing as she lifts Damilola’s chin' },
     { img: 'assets/p-hug.webp',   sm: 'assets/p-hug-sm.webp',   w: 560, h: 662, alt: 'Subomi resting her head on Damilola’s shoulder' },
+    { img: 'assets/p-seat.webp',  sm: 'assets/p-seat-sm.webp',  w: 560, h: 662, alt: 'Subomi leaning toward Damilola, seated on a white box' },
     { img: 'assets/card.webp',    sm: 'assets/card-sm.webp',    w: 560, h: 662, alt: 'Subomi in her gele, Damilola behind her, in close portrait' },
     { img: 'assets/p-dark.webp',  sm: 'assets/p-dark-sm.webp',  w: 560, h: 662, alt: 'Subomi and Damilola in black, portrait' },
-    { img: 'assets/p-near.webp',  sm: 'assets/p-near-sm.webp',  w: 560, h: 662, alt: 'Subomi and Damilola smiling, nose to nose' },
     { img: 'assets/p-trad2.webp', sm: 'assets/p-trad2-sm.webp', w: 560, h: 662, alt: 'Subomi and Damilola standing side by side in traditional attire' },
     { img: 'assets/g-pose.webp', sm: 'assets/g-pose-sm.webp', w: 560, h: 662, alt: 'Damilola in white embracing Subomi from the side, with warm pink studio light' },
     { img: 'assets/g-mono.webp', sm: 'assets/g-mono-sm.webp', w: 560, h: 662, alt: 'Black-and-white portrait of Subomi with Damilola standing behind her' },
@@ -172,14 +172,14 @@ const CONFIG = {
       p: ['Accommodation suggestions will be shared soon. If you need help planning your stay, please reach out.'], contact: true },
     { q: 'Who created this beautiful wedding website?',
       p: ['This website was proudly designed by G.O.C | Brand Strategist, where we create beautiful, personalized digital wedding experiences.', 'Planning your wedding? Let’s create yours too!'],
-      link: { text: 'Chat with us on WhatsApp', url: 'https://wa.me/2348027134537', note: '(+234 8027134537)' } },
+      link: { text: 'Chat with us on WhatsApp', url: 'https://wa.me/2348027134537' } },
     { q: 'Who can I contact?',
       p: ['For any question about the day, please reach out to our contacts.'], contact: true }
   ],
 
   // Vendors: [role, name]. TO CONFIRM. Leave the list empty ([]) to hide the whole section.
   vendors: [],
-  developer: ['Website Design', 'G.O.C | Brand Strategist', 'https://wa.me/2348027134537'],   // third item = link (opens WhatsApp)
+  developer: null,                  // e.g. ['Website Design', 'Studio name', 'https://wa.me/…']
 
   footer: {
     thanks: 'Thank you for being part of our story. Your love, prayers and presence mean the world to us.',

@@ -82,4 +82,4 @@ Open `admin.html` on your site. Sign in with the **usher** passcode on the usher
 - **Guest list download:** Guest Desk > Guests > **Download guest list (CSV)** (admin only). Opens in Excel or Google Sheets.
 - **Memory Wall downloads:** each approved picture has a download button, and the full-size viewer has a **Download picture** button.
 - **Aso Ebi, Cap & Gele notice** appears under the RSVP (`CONFIG.asoEbi`): contact 0813 946 0144, deadline 15th of December.
-- **Credit / vendors:** the FAQ "Who created this beautiful wedding website?" and the Vendors link open WhatsApp +234 802 713 4537.
+- **Credit:** the FAQ "Who created this beautiful wedding website?" has a button that opens WhatsApp +234 802 713 4537. The Vendors section stays hidden until `CONFIG.vendors` has entries.
