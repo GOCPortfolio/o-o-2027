@@ -40,7 +40,7 @@ const CONFIG = {
     {
       label: 'Wedding ceremony',
       name: 'My Father’s House RCCG, Cornerstone Parish',
-      address: 'Cele Okata Road. Opposite Zenith Bank and beside NNPC filling station.',
+      address: '',                       // church street address removed on request (the Maps button still works)
       time: 'Saturday, 10:00 AM',
       mapQuery: 'My Father’s House RCCG Cornerstone Parish, Cele Okata Road, Lagos',
       mapsUrl: 'https://maps.app.goo.gl/YL6aKLLQjUHnNYyV6?g_st=ac'
@@ -294,7 +294,7 @@ const CONFIG = {
   const utc = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const calTitle = `${names} Wedding`;
   const v0 = CONFIG.venues[0];
-  const calLoc = `${v0.name}, ${v0.address}`;
+  const calLoc = [v0.name, v0.address].filter(Boolean).join(', ');
   const calDesc = `Wedding of ${names}. ${CONFIG.couple.hashtag}. ` + (CONFIG.venues[1] ? `Reception: ${CONFIG.venues[1].name}, ${CONFIG.venues[1].address}. ` : '') + `RSVP: ${main.display} (${main.name})`;
   $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + `&text=${enc(calTitle)}&dates=${utc(START)}/${utc(END)}&details=${enc(calDesc)}&location=${enc(calLoc)}&ctz=${enc(CONFIG.event.timeZone)}`;
@@ -348,7 +348,7 @@ const CONFIG = {
       h('p', { class: 'small-caps', text: v.label }),
       h('h3', { text: v.name }),
       h('p', { class: 'vtime', text: v.time }),
-      h('address', { text: v.address }),
+      v.address ? h('address', { text: v.address }) : null,
       h('div', { class: 'btn-row' },
         h('a', { class: 'btn btn-wine', href: maps, target: '_blank', rel: 'noopener', text: 'Open in Google Maps' }),
         h('a', { class: 'btn btn-ghost-dark', href: dir, target: '_blank', rel: 'noopener', text: 'Get directions' }))));
