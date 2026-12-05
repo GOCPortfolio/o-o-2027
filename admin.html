@@ -70,7 +70,7 @@ td .btn{margin-right:6px}.seat{width:112px;border:1px solid var(--line);border-r
 </main></div>
 <script>
 const CFG={names:'Subomi & Damilola',endpoint:'https://script.google.com/macros/s/AKfycbzVNYbqLfr2JhyDf1-QRqLQO_qcJbu-aNotens2aGOcL0x4F_ABYrFUz1Iz2TRK87gl/exec',   // PASTE the Apps Script Web app URL (ends in /exec), same as script.js
- startISO:'2027-01-02T10:00:00+01:00',venue:'My Father\'s House RCCG, Cornerstone Parish',mapsUrl:'https://maps.app.goo.gl/YL6aKLLQjUHnNYyV6?g_st=ac',site:'https://gocportfolio.github.io/o-o-2027/',countryCode:'234'};
+ startISO:'2027-01-02T10:00:00+01:00',venue:'Apata Memorial High School, Isolo, Lagos',mapsUrl:'https://maps.app.goo.gl/S5Tuocte9Bg2xHcS8?g_st=ac',site:'https://gocportfolio.github.io/o-o-2027/',countryCode:'234'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let key=sessionStorage.getItem('gk')||'',role='',guests=[],mems=[],stream=null,busy=false;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -110,7 +110,7 @@ $('#tb').onchange=async e=>{const id=e.target.dataset.s;if(!id)return;const g=gu
  try{const x=await api('seat',{row:id,seat:v});if(x.ok){g.seat=x.seat;e.target.value=x.seat;head();}else throw 0;}catch(err){e.target.value=g.seat||'';alert('Could not save the seat. Try again.');}e.target.disabled=false;};
 $('#tb').onclick=async e=>{const r=e.target.dataset.r,c=e.target.dataset.c;
  if(r){const g=guests.find(x=>x.id==r),first=g.name.split(' ')[0],link=CFG.site+'?guest='+encodeURIComponent(g.name);
-  const t=`Hello ${first}! A warm reminder of the wedding of ${CFG.names} on ${START.toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Africa/Lagos'})} at ${START.toLocaleTimeString('en-GB',{timeStyle:'short',timeZone:'Africa/Lagos'})}, ${CFG.venue} (${CFG.mapsUrl}). The wedding ceremony is at the church, and the reception follows at Apata Memorial High School, Isolo. Please bring your entry pass (QR code) from the invitation: ${link}  Your code: ${g.code}.${g.seat?` Your seat: ${g.seat}.`:''} We cannot wait to celebrate with you!`;
+  const t=`Hello ${first}! A warm reminder of the wedding of ${CFG.names} on ${START.toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Africa/Lagos'})} at ${START.toLocaleTimeString('en-GB',{timeStyle:'short',timeZone:'Africa/Lagos'})}, ${CFG.venue} (${CFG.mapsUrl}). The wedding ceremony starts at 10:00 AM and the reception follows at 12:00 noon. Please bring your entry pass (QR code) from the invitation: ${link}  Your code: ${g.code}.${g.seat?` Your seat: ${g.seat}.`:''} We cannot wait to celebrate with you!`;
   window.open(`https://wa.me/${phone(g.phone)}?text=${encodeURIComponent(t)}`,'_blank','noopener');
   const x=await api('remind',{row:r});if(x.ok){g.reminded=x.at;render();}}
  if(c){const x=await api('checkin',{code:c});if(x.status==='checked'||x.status==='already'){await load();}else alert('Could not check in this guest.');}};

@@ -1,5 +1,5 @@
 # Subomi & Damilola: wedding invitation, RSVP, entry passes and Guest Desk
-**#TheOOSTORY · For His Glory · Saturday, 2 January 2027 · Church 10:00 AM (My Father's House RCCG, Cornerstone Parish) · Reception 12:00 noon (Apata Memorial High School, Isolo, Lagos)**
+**#TheOOSTORY · For His Glory · Saturday, 2 January 2027 · Wedding ceremony 10:00 AM · Reception 12:00 noon, Apata Memorial High School, Isolo, Lagos (only the reception venue is shown on the site)**
 
 This folder is a plain website. No building, no installing. Upload it to a host and it works.
 

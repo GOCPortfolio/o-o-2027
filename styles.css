@@ -439,3 +439,5 @@ button{font:inherit;color:inherit}
 @media (min-width:1500px){.masonry{column-count:5}}
 .masonry .mem-tile>button{margin:0}
 .mem-tile img{min-height:150px;background:var(--blush);object-fit:cover}
+
+.venues:has(.vcard:only-child){grid-template-columns:minmax(0,440px);justify-content:center}

@@ -38,14 +38,6 @@ const CONFIG = {
 
   venues: [
     {
-      label: 'Wedding ceremony',
-      name: 'My Father’s House RCCG, Cornerstone Parish',
-      address: '',                       // church street address removed on request (the Maps button still works)
-      time: 'Saturday, 10:00 AM',
-      mapQuery: 'My Father’s House RCCG Cornerstone Parish, Cele Okata Road, Lagos',
-      mapsUrl: 'https://maps.app.goo.gl/YL6aKLLQjUHnNYyV6?g_st=ac'
-    },
-    {
       label: 'Engagement & reception',
       name: 'Apata Memorial High School',
       address: 'Ire-Akari Estate, Plot 36/42 Godwin Omonua St, Isolo, Lagos 102214, Lagos',
@@ -54,6 +46,7 @@ const CONFIG = {
       mapsUrl: 'https://maps.app.goo.gl/S5Tuocte9Bg2xHcS8?g_st=ac'
     }
   ],
+
 
 
   // Colours of the day
@@ -295,7 +288,7 @@ const CONFIG = {
   const calTitle = `${names} Wedding`;
   const v0 = CONFIG.venues[0];
   const calLoc = [v0.name, v0.address].filter(Boolean).join(', ');
-  const calDesc = `Wedding of ${names}. ${CONFIG.couple.hashtag}. ` + (CONFIG.venues[1] ? `Reception: ${CONFIG.venues[1].name}, ${CONFIG.venues[1].address}. ` : '') + `RSVP: ${main.display} (${main.name})`;
+  const calDesc = `Wedding of ${names}. ${CONFIG.couple.hashtag}. Wedding ceremony 10:00 AM; reception 12:00 noon. RSVP: ${main.display} (${main.name})`;
   $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + `&text=${enc(calTitle)}&dates=${utc(START)}/${utc(END)}&details=${enc(calDesc)}&location=${enc(calLoc)}&ctz=${enc(CONFIG.event.timeZone)}`;
   function buildICS() {
