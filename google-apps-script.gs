@@ -12,6 +12,7 @@
  * Sheet tabs created automatically:
  *   RSVPs     Received | Name | Phone | Attending | Guests | Message | Code | Checked in | Reminded | Seat
  *   Memories  Received | Name | Caption | File ID | Status   (pictures guests upload; Status Pending/Approved/Hidden)
+ *   Deleted   a safety copy of every guest removed from the Guest Desk (Deleted at + the original row)
  */
 var SHEET_NAME = 'RSVPs';
 var MEM_SHEET = 'Memories';
@@ -62,6 +63,18 @@ function getMemSheet_() {
   if (have.join('|') !== MEM_HEADERS.join('|')) {
     sheet.getRange(1, 1, 1, MEM_HEADERS.length).setValues([MEM_HEADERS]).setFontWeight('bold');
     sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getDeletedSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Deleted');
+  if (!sheet) {
+    sheet = ss.insertSheet('Deleted');
+    sheet.getRange(1, 1, 1, HEADERS.length + 1).setValues([['Deleted at'].concat(HEADERS)]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 4, sheet.getMaxRows(), 1).setNumberFormat('@');   // Phone column (shifted by one) stays text
   }
   return sheet;
 }
@@ -198,6 +211,17 @@ function doGet(e) {
       var seat = safe_(p.seat).slice(0, 30);
       sheet.getRange(m, COL_SEAT).setNumberFormat('@').setValue(seat);
       return json_({ ok: true, seat: seat });
+    }
+    if (p.action === 'delete') {
+      // Removes one guest row. The Guest Desk sends the name and received time it is looking at; if the row
+      // has moved or changed since the list was loaded, nothing is deleted. A copy is kept in the Deleted tab.
+      var dr = Number(p.row);
+      if (!(dr >= 2 && dr <= sheet.getLastRow())) return json_({ ok: false, error: 'changed' });
+      var rv = sheet.getRange(dr, 1, 1, HEADERS.length).getValues()[0];
+      if (String(rv[1]) !== String(p.name || '') || iso_(rv[0]) !== String(p.received || '')) return json_({ ok: false, error: 'changed' });
+      getDeletedSheet_().appendRow([new Date()].concat(rv));
+      sheet.deleteRow(dr);
+      return json_({ ok: true });
     }
     if (p.action === 'memlist') {
       var ms = getMemSheet_(), ml = ms.getLastRow();
