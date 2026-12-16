@@ -135,7 +135,7 @@ const CONFIG = {
     endpoint: 'https://script.google.com/macros/s/AKfycbzVNYbqLfr2JhyDf1-QRqLQO_qcJbu-aNotens2aGOcL0x4F_ABYrFUz1Iz2TRK87gl/exec',                   // PASTE your Apps Script Web app URL (ends in /exec) between the quotes. See README step 4.
     deadlineISO: '2026-12-25T23:59:59+01:00',   // RSVP closes at the end of 25 December 2026 (Lagos time). Set '' for no deadline.
     askGuests: true,                // false = invitation is for one person only; the number-of-guests box is hidden
-    maxGuests: 4,                   // highest party size a guest can enter
+    maxGuests: 3,                   // highest party size a guest can enter
     passNote: 'Please save this pass and show it at the entrance on the day.'
   },
 
